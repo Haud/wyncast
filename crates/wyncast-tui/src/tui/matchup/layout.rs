@@ -15,7 +15,7 @@
 //
 // When terminal width < 100 columns, the sidebar is hidden.
 
-use ratatui::layout::{Constraint, Direction, Layout, Rect};
+use ratatui::layout::{Constraint, Direction, Layout, Margin, Rect};
 
 /// Resolved screen areas for the matchup dashboard.
 #[derive(Debug, Clone)]
@@ -34,6 +34,7 @@ pub struct MatchupLayout {
 
 /// Build the matchup layout from the available terminal area.
 pub fn build_matchup_layout(area: Rect) -> MatchupLayout {
+    let area = area.inner(Margin { horizontal: crate::tui::SCREEN_H_PADDING, vertical: 0 });
     // Vertical: status(1) | scoreboard(5) | content(fill) | help(1)
     let vertical = Layout::default()
         .direction(Direction::Vertical)

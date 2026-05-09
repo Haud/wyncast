@@ -16,7 +16,7 @@
 // | Help Bar (1 row)                                  |
 // +--------------------------------------------------+
 
-use ratatui::layout::{Constraint, Direction, Layout, Rect};
+use ratatui::layout::{Constraint, Direction, Layout, Margin, Rect};
 
 /// Resolved screen areas for each dashboard zone.
 #[derive(Debug, Clone)]
@@ -45,6 +45,7 @@ pub struct AppLayout {
 /// and help bar, with the remaining space split between the main panel
 /// and a sidebar column.
 pub fn build_layout(area: Rect) -> AppLayout {
+    let area = area.inner(Margin { horizontal: crate::tui::SCREEN_H_PADDING, vertical: 0 });
     // Vertical: status(1) | nomination(4) | middle(fill) | help(1)
     let vertical = Layout::default()
         .direction(Direction::Vertical)
