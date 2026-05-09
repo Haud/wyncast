@@ -19,6 +19,8 @@ pub mod subscription;
 pub mod text_input;
 pub mod widgets;
 
+pub const SCREEN_H_PADDING: u16 = 1;
+
 use std::time::Duration;
 
 use crossterm::event::{Event, EventStream};
