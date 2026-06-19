@@ -110,6 +110,10 @@ impl MatchupScreen {
         }
     }
 
+    pub fn has_data(&self) -> bool {
+        self.snapshot.is_some()
+    }
+
     pub fn apply_snapshot(&mut self, snapshot: Box<MatchupSnapshot>) {
         // Clamp selected_day to valid range.
         let max_day = snapshot.scoring_period_days.len().saturating_sub(1);

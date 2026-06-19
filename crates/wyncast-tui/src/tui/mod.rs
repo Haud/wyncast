@@ -844,6 +844,58 @@ mod tests {
         assert!(matches!(app.app_mode, AppMode::Matchup));
     }
 
+    fn make_test_matchup_snapshot() -> crate::matchup::MatchupSnapshot {
+        use crate::matchup::{
+            MatchupInfo, MatchupSnapshot, TeamMatchupState, TeamRecord,
+        };
+        let record = TeamRecord { wins: 3, losses: 2, ties: 7 };
+        MatchupSnapshot {
+            matchup_info: MatchupInfo {
+                matchup_period: 1,
+                start_date: "2024-06-10".into(),
+                end_date: "2024-06-16".into(),
+                home_team_name: "Home Team".into(),
+                away_team_name: "Away Team".into(),
+                home_record: record.clone(),
+                away_record: record.clone(),
+            },
+            home_team: TeamMatchupState {
+                name: "Home Team".into(),
+                abbrev: "HM".into(),
+                record: record.clone(),
+                category_score: record.clone(),
+            },
+            away_team: TeamMatchupState {
+                name: "Away Team".into(),
+                abbrev: "AW".into(),
+                record: record.clone(),
+                category_score: record.clone(),
+            },
+            category_scores: vec![],
+            selected_day: 0,
+            scoring_period_days: vec![],
+        }
+    }
+
+    #[test]
+    fn matchup_snapshot_populates_home_team_without_connected_event() {
+        // Verifies the race scenario: MatchupSnapshot arrives before
+        // ConnectionStatus(Connected) is processed. espn_page_detected stays
+        // false but the team data must be stored so the view can render.
+        let mut app = app::App::default();
+        app.apply_update(UiUpdate::MatchupSnapshot(Box::new(make_test_matchup_snapshot())));
+        assert!(!app.espn_page_detected, "flag stays false without Connected");
+        assert!(app.matchup_screen.home_team.is_some(), "team data must be stored");
+    }
+
+    #[test]
+    fn matchup_home_team_absent_when_no_snapshot_received() {
+        // Without a MatchupSnapshot, view() must fall back to the home screen.
+        let mut app = app::App::default();
+        app.apply_update(UiUpdate::ModeChanged(AppMode::Matchup));
+        assert!(app.matchup_screen.home_team.is_none());
+    }
+
     // -- KeybindHint --
 
     #[test]

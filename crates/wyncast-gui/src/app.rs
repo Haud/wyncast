@@ -225,7 +225,7 @@ pub fn update(app: &mut App, msg: Message) -> Task<Message> {
                 AppMode::Onboarding(_) => handle_onboarding_key(app, &key),
                 AppMode::Settings(_) => handle_settings_key(app, &key, mods.shift()),
                 AppMode::Matchup => {
-                    if !app.espn_page_detected {
+                    if !app.matchup.has_data() {
                         return handle_disconnected_key(app, &key);
                     }
                     handle_matchup_key(app, &key, mods.shift())
@@ -565,7 +565,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
             crate::screens::onboarding::view(&app.onboarding, step).map(Message::Onboarding)
         }
         AppMode::Matchup => {
-            if app.espn_page_detected {
+            if app.matchup.has_data() {
                 crate::screens::matchup::view(&app.matchup).map(Message::Matchup)
             } else {
                 crate::screens::disconnected::view().map(Message::Draft)
