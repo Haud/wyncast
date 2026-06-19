@@ -336,7 +336,7 @@ impl App {
                 }
             }
             AppMode::Matchup => {
-                if self.espn_page_detected {
+                if self.matchup_screen.home_team.is_some() {
                     self.matchup_screen.view(frame, &self.active_keybinds);
                 } else {
                     super::home::render(frame, self);
@@ -460,7 +460,7 @@ impl App {
                 }
             }
             AppMode::Matchup => {
-                if self.espn_page_detected {
+                if self.matchup_screen.home_team.is_some() {
                     self.matchup_screen
                         .subscription(kb)
                         .map(AppMessage::Matchup)
